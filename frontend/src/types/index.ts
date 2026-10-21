@@ -25,6 +25,7 @@ export interface User {
     theme: 'light' | 'dark';
     language: string;
     glucoseUnit: 'mg/dL' | 'mmol/L';
+    fontSize?: 'small' | 'normal' | 'large' | 'xlarge';
   };
   lastLogin?: string;
   createdAt: string;

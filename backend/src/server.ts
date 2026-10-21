@@ -81,6 +81,17 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.get('/api', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'DiabetesManager API',
+    endpoints: [
+      '/api/health', '/api/auth', '/api/glucose', '/api/medications',
+      '/api/meals', '/api/activities', '/api/notifications', '/api/reports',
+    ],
+  });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/glucose', glucoseRoutes);
 app.use('/api/medications', medicationRoutes);

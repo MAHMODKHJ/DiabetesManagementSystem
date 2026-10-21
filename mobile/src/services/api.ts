@@ -1,10 +1,11 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
+import Constants from 'expo-constants';
 
-// Change this to your machine's local IP when testing on a physical device
-// Android emulator: http://10.0.2.2:5000/api
-// iOS simulator / web: http://localhost:5000/api
-const BASE_URL = 'http://10.0.2.2:5000/api';
+// Expo Go: reuse the dev machine's LAN IP that Metro is served from (e.g. "192.168.1.5:8081"),
+// so a physical phone on the same Wi-Fi reaches the backend without hardcoding an IP.
+const devHost = Constants.expoConfig?.hostUri?.split(':')[0];
+const BASE_URL = devHost ? `http://${devHost}:5000/api` : 'http://10.0.2.2:5000/api';
 
 const api = axios.create({
   baseURL: BASE_URL,
