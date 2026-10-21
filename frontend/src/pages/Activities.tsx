@@ -45,6 +45,8 @@ const Activities: React.FC = () => {
       ]);
       if (activitiesRes.success) setActivities(activitiesRes.data || []);
       if (analyticsRes.success) setAnalytics(analyticsRes.data);
+    } catch {
+      // The API interceptor already shows a toast for failed requests
     } finally {
       setLoading(false);
     }

@@ -47,6 +47,8 @@ const Meals: React.FC = () => {
       ]);
       if (mealsRes.success) setMeals(mealsRes.data || []);
       if (analyticsRes.success) setAnalytics(analyticsRes.data);
+    } catch {
+      // The API interceptor already shows a toast for failed requests
     } finally {
       setLoading(false);
     }

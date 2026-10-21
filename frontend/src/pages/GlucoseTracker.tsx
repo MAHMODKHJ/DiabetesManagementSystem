@@ -48,6 +48,8 @@ const GlucoseTracker: React.FC = () => {
         setTotalPages(readingsRes.pagination?.pages || 1);
       }
       if (analyticsRes.success && analyticsRes.data) setAnalytics(analyticsRes.data);
+    } catch {
+      // The API interceptor already shows a toast for failed requests
     } finally {
       setLoading(false);
     }

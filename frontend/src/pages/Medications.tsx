@@ -44,6 +44,8 @@ const Medications: React.FC = () => {
       setLoading(true);
       const res = await medicationService.getAll();
       if (res.success) setMedications(res.data || []);
+    } catch {
+      // The API interceptor already shows a toast for failed requests
     } finally {
       setLoading(false);
     }
