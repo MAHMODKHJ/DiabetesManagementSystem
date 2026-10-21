@@ -32,10 +32,23 @@ app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
 
-// Rate limiting - 100 requests per 15 minutes per IP
+// CORS must run before the rate limiters so a 429 still carries CORS headers;
+// otherwise the browser hides it and the app reports it as a network error.
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
+// Rate limiting is skipped in development, where one page view fires several API calls
+const isDev = process.env.NODE_ENV === 'development';
+
+// Rate limiting - 1000 requests per 15 minutes per IP
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 1000,
+  skip: () => isDev,
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: 'Too many requests, please try again later.' },
@@ -45,6 +58,7 @@ const limiter = rateLimit({
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 20,
+  skip: () => isDev,
   message: { success: false, message: 'Too many authentication attempts, please try again later.' },
 });
 
@@ -53,12 +67,6 @@ app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
 // ===================== General Middleware =====================
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}));
 
 app.use(compression());
 app.use(express.json({ limit: '10mb' }));
@@ -111,6 +119,13 @@ const server = app.listen(PORT, () => {
   logger.info(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
   logger.info(`Health check: http://localhost:${PORT}/api/health`);
 });
+
+// A closed console (e.g. the dev runner exited) must not take the API down; logs still go to files
+const ignoreBrokenPipe = (err: NodeJS.ErrnoException) => {
+  if (err.code !== 'EPIPE') throw err;
+};
+process.stdout.on('error', ignoreBrokenPipe);
+process.stderr.on('error', ignoreBrokenPipe);
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (err: Error) => {

@@ -56,7 +56,12 @@ const Medications: React.FC = () => {
   const openAddModal = () => {
     setEditingMed(null);
     setIntakeTimes(['08:00']);
-    reset({ frequency: 'once_daily', dosageUnit: 'mg', reminderEnabled: true });
+    reset({
+      frequency: 'once_daily',
+      dosageUnit: 'mg',
+      reminderEnabled: true,
+      startDate: new Date().toISOString().slice(0, 10),
+    });
     setModalOpen(true);
   };
 
@@ -72,6 +77,7 @@ const Medications: React.FC = () => {
       prescribedBy: med.prescribedBy,
       instructions: med.instructions,
       reminderEnabled: med.reminderEnabled,
+      startDate: med.startDate?.slice(0, 10),
     });
     setModalOpen(true);
   };
@@ -100,7 +106,13 @@ const Medications: React.FC = () => {
   const onSubmit = async (data: MedicationInput) => {
     setSubmitting(true);
     try {
-      const payload = { ...data, intakeTimes };
+      // Empty date inputs send "", which would override the backend's default start date
+      const payload = {
+        ...data,
+        intakeTimes,
+        startDate: data.startDate || undefined,
+        endDate: data.endDate || undefined,
+      };
       if (editingMed) {
         await medicationService.update(editingMed._id, payload);
         toast.success('Medication updated');

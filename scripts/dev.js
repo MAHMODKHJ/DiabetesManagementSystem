@@ -1,7 +1,7 @@
 // Runs the backend (prefixed output) and Expo together in one terminal.
 // Expo gets the real terminal (stdio: 'inherit') so its QR code and key shortcuts work,
 // which they don't when its output is piped through a tool like concurrently.
-const { spawn } = require('child_process');
+const { spawn, spawnSync, execSync } = require('child_process');
 const os = require('os');
 const path = require('path');
 
@@ -51,26 +51,51 @@ function run(name, cwd, args, { inherit = false, color = 34, env = {} } = {}) {
   return child;
 }
 
+// Kill each child's whole process tree and wait for it, so nothing is left running in the
+// background (an orphaned web/Expo server keeps its port while the backend is gone).
+function killTree(pid) {
+  if (process.platform === 'win32') {
+    spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore' });
+  } else {
+    try { process.kill(pid, 'SIGTERM'); } catch { /* already gone */ }
+  }
+}
+
+let shuttingDown = false;
 function shutdown(code) {
-  children.forEach((child) => {
-    if (child.exitCode !== null) return;
-    if (process.platform === 'win32') {
-      spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
-    } else {
-      child.kill('SIGTERM');
-    }
-  });
+  if (shuttingDown) return;
+  shuttingDown = true;
+  children.forEach((child) => killTree(child.pid));
   process.exit(code);
 }
 
 process.on('SIGINT', () => shutdown(0));
+
+// Free ports still held by a previous run that didn't shut down cleanly
+function freePorts(ports) {
+  if (process.platform !== 'win32') return;
+  let netstat = '';
+  try { netstat = execSync('netstat -ano -p tcp', { encoding: 'utf8' }); } catch { return; }
+  const pids = new Set();
+  netstat.split(/\r?\n/).forEach((line) => {
+    const m = line.trim().match(/^TCP\s+\S+:(\d+)\s+\S+\s+LISTENING\s+(\d+)$/);
+    if (m && ports.includes(Number(m[1])) && Number(m[2]) !== process.pid) pids.add(m[2]);
+  });
+  pids.forEach((pid) => {
+    console.log(`Stopping leftover process ${pid} from a previous run`);
+    killTree(pid);
+  });
+}
+
+freePorts([5000, 3000, 8081]);
 
 const ip = lanIp();
 if (ip) console.log(`Phone (Expo Go) will connect to ${ip} - keep it on the same Wi-Fi.`);
 console.log('Web app: http://localhost:3000   API: http://localhost:5000/api\n');
 
 run('backend', 'backend', ['run', 'dev'], { color: 34 });
-run('web', 'frontend', ['start'], { color: 32, env: { BROWSER: 'none' } });
+// react-scripts 5 uses deprecated Node/webpack APIs; the warnings are harmless noise
+run('web', 'frontend', ['start'], { color: 32, env: { BROWSER: 'none', NODE_OPTIONS: '--no-deprecation' } });
 run('mobile', 'mobile', ['start'], {
   inherit: true,
   env: ip ? { REACT_NATIVE_PACKAGER_HOSTNAME: ip } : {},
