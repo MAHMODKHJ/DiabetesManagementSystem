@@ -7,13 +7,13 @@ interface MealChartProps {
   dataKey?: string;
 }
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+const COLORS = ['#F8C8DC', '#B5DDF5', '#FFF2B2', '#91cbe9', '#e58b92', '#d8eee3'];
 
 const MealChart: React.FC<MealChartProps> = ({ data, height = 250 }) => {
   if (!data || data.length === 0) {
     return (
       <div
-        className="flex items-center justify-center text-gray-400 dark:text-gray-600 text-sm"
+        className="flex items-center justify-center text-[#9aa7ac] text-sm"
         style={{ height }}
       >
         No meal data available
@@ -39,26 +39,27 @@ const MealChart: React.FC<MealChartProps> = ({ data, height = 250 }) => {
             <Cell
               key={`cell-${index}`}
               fill={COLORS[index % COLORS.length]}
-              stroke="none"
+              stroke="#FFFCFA"
+              strokeWidth={2}
             />
           ))}
         </Pie>
         <Tooltip
           formatter={(value: number, name: string) => [
-            `${value} (${total > 0 ? Math.round((value / total) * 100) : 0}%)`,
+            `${value} (${total > 0 ? Math.round((value / total) * 100) : 0}%`,
             name,
           ]}
           contentStyle={{
-            backgroundColor: 'white',
-            border: '1px solid #e5e7eb',
-            borderRadius: '12px',
+            backgroundColor: '#FFFCFA',
+            border: '1px solid #eadfe2',
+            borderRadius: '16px',
             fontSize: '12px',
           }}
         />
         <Legend
           wrapperStyle={{ fontSize: '11px' }}
           formatter={(value) => (
-            <span className="text-gray-600 dark:text-gray-400">{value}</span>
+            <span className="text-[#65757d]">{value}</span>
           )}
         />
       </PieChart>

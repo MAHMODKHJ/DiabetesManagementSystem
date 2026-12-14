@@ -28,20 +28,22 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen pastel-page flex items-center justify-center p-4">
+      <div className="w-full max-w-md animate-float-in">
         {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-600 rounded-2xl shadow-lg mb-4">
-            <HeartIcon className="w-8 h-8 text-white" />
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#F8C8DC] rounded-[1.35rem] shadow-[0_14px_30px_-16px_rgba(181,112,141,.8)] mb-4">
+            <HeartIcon className="w-8 h-8 text-[#714a5a]" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">DiabetesManager</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Your smart health companion</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#35404a] dark:text-white">
+            DiabetesManager
+          </h1>
+          <p className="text-[#7d898f] mt-1">Your smart health companion</p>
         </div>
 
         {/* Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 p-8">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
+        <div className="pastel-card p-7 sm:p-8">
+          <h2 className="text-xl font-extrabold text-[#35404a] dark:text-white mb-6">
             Welcome back
           </h2>
 
@@ -62,10 +64,10 @@ const Login: React.FC = () => {
             />
 
             <div className="flex items-center justify-between mt-1 mb-1">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Password</span>
+              <span className="text-sm font-bold text-[#4b5660]">Password</span>
               <Link
                 to="/forgot-password"
-                className="text-xs text-primary-600 hover:text-primary-700 font-medium"
+                className="text-xs text-[#5d9cbf] hover:text-[#42758f] font-bold"
               >
                 Forgot password?
               </Link>
@@ -79,13 +81,13 @@ const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                  className="text-[#91a1a9] hover:text-[#5d9cbf] transition-colors"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? (
-                    <EyeSlashIcon className="w-4 h-4" />
+                    <EyeSlashIcon className="w-5 h-5" />
                   ) : (
-                    <EyeIcon className="w-4 h-4" />
+                    <EyeIcon className="w-5 h-5" />
                   )}
                 </button>
               }
@@ -103,11 +105,11 @@ const Login: React.FC = () => {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">
+          <p className="text-center text-sm text-[#7d898f] mt-6">
             Don't have an account?{' '}
             <Link
               to="/register"
-              className="text-primary-600 hover:text-primary-700 font-medium"
+              className="text-[#5d9cbf] hover:text-[#42758f] font-bold"
             >
               Create one
             </Link>
@@ -115,8 +117,8 @@ const Login: React.FC = () => {
         </div>
 
         {/* Demo credentials hint */}
-        <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border border-blue-200 dark:border-blue-800">
-          <p className="text-xs text-blue-700 dark:text-blue-300 text-center font-medium">
+        <div className="mt-4 p-4 bg-[#FFF2B2]/80 rounded-2xl border border-[#eadf9d]">
+          <p className="text-xs text-[#806725] text-center font-bold">
             New to the app? Register a free account to get started
           </p>
         </div>

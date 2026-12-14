@@ -76,7 +76,7 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuClick, pageTitle }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700 shadow-sm">
+    <header className="sticky top-0 z-40 bg-[#FFFCFA]/92 backdrop-blur-xl border-b border-[#F1E7EA] shadow-[0_8px_24px_-22px_rgba(91,76,99,0.4)]">
       <div className="flex items-center justify-between h-16 px-4 lg:px-6">
         {/* Left side */}
         <div className="flex items-center gap-4">

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,24 +9,89 @@
     box-sizing: border-box;
   }
 
-  body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar */
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Nunito Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-[#fdf8f9] text-[#35404a] antialiased;
+  }
+
+  .dark body {
+    @apply bg-[#FFFCFA] text-[#35404a];
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(181, 221, 245, 0.95);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #F8C8DC;
+    color: #35404a;
+  }
+
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-gray-100 dark:bg-gray-800;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+    background: #d9dee2;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400 dark:bg-gray-500;
+    background: #b8c7cf;
+  }
+}
+
+@layer components {
+  .pastel-page {
+    background:
+      radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.62), transparent 24rem),
+      radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.68), transparent 24rem),
+      radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.48), transparent 20rem),
+      linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%);
+  }
+
+  .dark .pastel-page {
+    background:
+      radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.42), transparent 24rem),
+      radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.48), transparent 24rem),
+      radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.34), transparent 20rem),
+      linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%);
+  }
+
+  .pastel-card {
+    @apply rounded-3xl border border-white/70 shadow-card;
+    background: rgba(255, 252, 250, 0.92);
+  }
+
+  .dark .pastel-card {
+    @apply border-[#eadfe2];
+    background: rgba(255, 252, 250, 0.96);
+  }
+
+  .soft-input {
+    @apply rounded-2xl border-[#e8dfe2] bg-white/90 px-4 py-3 text-[#35404a] shadow-sm transition-all duration-200;
   }
 }
 
@@ -35,4 +102,89 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cross-page WCAG AA contrast normalization */
+h1, h2, h3, h4, h5, h6,
+label,
+.text-gray-900,
+.text-gray-800,
+.text-gray-700 {
+  color: #344054 !important;
+}
+
+.text-gray-600,
+.text-gray-500,
+.text-gray-400,
+.text-gray-300 {
+  color: #667085 !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
+select,
+textarea {
+  background-color: #F5F9FD !important;
+  color: #344054 !important;
+  border-color: #D0D5DD !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #667085 !important;
+  opacity: 1;
+}
+
+.pastel-card,
+.bg-white {
+  background-color: #FFFCFA !important;
+  border-color: #EAECF0;
+}
+
+.pastel-card {
+  border: 1px solid #EAECF0 !important;
+  box-shadow: 0 10px 28px -18px rgba(52, 64, 84, 0.32) !important;
+}
+
+.dark .pastel-card,
+.dark .bg-white {
+  background-color: #FFFCFA !important;
+  border-color: #EAECF0 !important;
+}
+
+.dark body,
+.dark .pastel-page {
+  background:
+    radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.42), transparent 24rem),
+    radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.48), transparent 24rem),
+    radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.34), transparent 20rem),
+    linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%) !important;
+}
+
+/* Keep neutral and medical warning surfaces readable */
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-700,
+.bg-gray-800 {
+  border-color: #EAECF0;
+}
+
+.dark [class*="dark:bg-gray"] {
+  background-color: #FFFCFA !important;
+}
+
+.dark [class*="dark:text-white"] {
+  color: #344054 !important;
+}
+
+.dark [class*="dark:text-gray"] {
+  color: #667085 !important;
 }

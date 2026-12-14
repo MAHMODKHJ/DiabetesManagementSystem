@@ -11,7 +11,7 @@ const Layout: React.FC<LayoutProps> = ({ children, pageTitle }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-gray-50 dark:bg-gray-900 overflow-hidden">
+    <div className="flex h-screen pastel-page overflow-hidden">
       {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -25,7 +25,7 @@ const Layout: React.FC<LayoutProps> = ({ children, pageTitle }) => {
 
         {/* Page content */}
         <main className="flex-1 overflow-y-auto">
-          <div className="p-4 lg:p-6 max-w-7xl mx-auto w-full animate-fade-in">
+          <div className="p-4 sm:p-5 lg:p-8 max-w-[1440px] mx-auto w-full animate-float-in">
             {children}
           </div>
         </main>

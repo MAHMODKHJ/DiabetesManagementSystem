@@ -14,21 +14,21 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white shadow-sm disabled:bg-primary-300',
+    'bg-[#91cbe9] hover:bg-[#78bcde] active:bg-[#63acd1] text-[#274150] shadow-[0_8px_20px_-10px_rgba(91,156,191,0.75)] disabled:bg-[#d5eaf5]',
   secondary:
-    'bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 shadow-sm disabled:opacity-50',
+    'bg-[#FFFCFA] hover:bg-[#FFF2B2]/60 text-[#4c5962] border border-[#eadfe2] shadow-sm disabled:opacity-50',
   danger:
-    'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-sm disabled:bg-red-300',
+    'bg-[#d98e96] hover:bg-[#ca7b84] text-white shadow-sm disabled:bg-[#edccd0]',
   ghost:
-    'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 disabled:opacity-50',
+    'bg-transparent hover:bg-[#F8C8DC]/35 text-[#5c6670] disabled:opacity-50',
   success:
-    'bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-sm disabled:bg-emerald-300',
+    'bg-[#95cab1] hover:bg-[#7eb99d] text-[#28483b] shadow-sm disabled:bg-[#d7eadf]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs rounded-lg',
-  md: 'px-4 py-2 text-sm rounded-xl',
-  lg: 'px-6 py-3 text-base rounded-xl',
+  sm: 'px-3.5 py-2 text-xs rounded-xl',
+  md: 'px-4 py-2.5 text-sm rounded-2xl',
+  lg: 'px-6 py-3.5 text-base rounded-2xl',
 };
 
 const Button: React.FC<ButtonProps> = ({
@@ -48,9 +48,9 @@ const Button: React.FC<ButtonProps> = ({
       disabled={disabled || isLoading}
       className={`
         inline-flex items-center justify-center gap-2
-        font-medium
+        font-bold tracking-[0.01em]
         transition-all duration-200
-        focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+        active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-[#B5DDF5]/50 focus:ring-offset-2
         disabled:cursor-not-allowed
         ${variantClasses[variant]}
         ${sizeClasses[size]}
@@ -63,9 +63,8 @@ const Button: React.FC<ButtonProps> = ({
         <>
           <svg
             className="animate-spin h-4 w-4"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
             viewBox="0 0 24 24"
+            fill="none"
           >
             <circle
               className="opacity-25"

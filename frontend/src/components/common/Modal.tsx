@@ -62,9 +62,9 @@ const Modal: React.FC<ModalProps> = ({
         ref={modalRef}
         className={`
           relative w-full ${sizeClasses[size]}
-          bg-white dark:bg-gray-800
+          bg-[#FFFCFA] dark:bg-[#FFFCFA]
           rounded-2xl shadow-2xl
-          border border-gray-200 dark:border-gray-700
+          border border-[#EAECF0] dark:border-[#EAECF0]
           animate-fade-in
           max-h-[90vh] flex flex-col
         `}
@@ -74,7 +74,7 @@ const Modal: React.FC<ModalProps> = ({
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex-shrink-0">
-          <h2 id="modal-title" className="text-base font-semibold text-gray-900 dark:text-white">
+          <h2 id="modal-title" className="text-base font-semibold text-[#344054] dark:text-[#344054]">
             {title}
           </h2>
           <button
