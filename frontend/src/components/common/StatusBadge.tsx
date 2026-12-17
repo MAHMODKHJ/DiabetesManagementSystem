@@ -9,47 +9,47 @@ interface StatusBadgeProps {
 const statusConfig: Record<string, { label: string; className: string; dot: string }> = {
   very_low: {
     label: 'Very Low',
-    className: 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
-    dot: 'bg-red-500',
+    className: 'bg-[#f7cfd5] text-[#8f3f4c] dark:bg-red-900/30 dark:text-red-200',
+    dot: 'bg-[#c96f72]',
   },
   low: {
     label: 'Low',
-    className: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300',
-    dot: 'bg-yellow-500',
+    className: 'bg-[#FFF2B2] text-[#806725] dark:bg-yellow-900/30 dark:text-yellow-200',
+    dot: 'bg-[#d99a28]',
   },
   normal: {
     label: 'Normal',
-    className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
-    dot: 'bg-emerald-500',
+    className: 'bg-[#d8eee3] text-[#3f7563] dark:bg-emerald-900/30 dark:text-emerald-200',
+    dot: 'bg-[#63b89a]',
   },
   high: {
     label: 'High',
-    className: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300',
-    dot: 'bg-orange-500',
+    className: 'bg-[#f7ddd7] text-[#98584f] dark:bg-orange-900/30 dark:text-orange-200',
+    dot: 'bg-[#e58b92]',
   },
   very_high: {
     label: 'Very High',
-    className: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300',
-    dot: 'bg-red-600',
+    className: 'bg-[#edc7d5] text-[#88465c] dark:bg-red-900/40 dark:text-red-200',
+    dot: 'bg-[#bd718d]',
   },
   moderate: {
     label: 'Moderate',
-    className: 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300',
-    dot: 'bg-yellow-500',
+    className: 'bg-[#FFF2B2] text-[#806725] dark:bg-yellow-900/30 dark:text-yellow-200',
+    dot: 'bg-[#d99a28]',
   },
 };
 
 const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'sm' }) => {
   const config = statusConfig[status] || {
     label: status,
-    className: 'bg-gray-100 text-gray-600',
-    dot: 'bg-gray-400',
+    className: 'bg-[#edf1f2] text-[#65757d]',
+    dot: 'bg-[#aebcc2]',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-medium rounded-full ${config.className} ${
-        size === 'sm' ? 'px-2.5 py-0.5 text-xs' : 'px-3 py-1 text-sm'
+      className={`inline-flex items-center gap-1.5 font-bold rounded-full ${config.className} ${
+        size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3 py-1.5 text-sm'
       }`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${config.dot}`} />

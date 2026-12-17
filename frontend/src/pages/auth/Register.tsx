@@ -36,11 +36,14 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#EAE6FB] via-[#FFF1F6] to-[#DDEDF6] flex items-center justify-center p-4">
+      <div className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-[#FFF5D7]/55 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-[#F8C8DC]/40 blur-3xl" />
+
+      <div className="relative z-10 w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-600 rounded-2xl shadow-lg mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#DDEDF6] to-[#F8C8DC] rounded-[1.35rem] shadow-lg mb-4 ring-4 ring-white/50">
             <HeartIcon className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">DiabetesManager</h1>
@@ -48,7 +51,7 @@ const Register: React.FC = () => {
         </div>
 
         {/* Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-gray-200 dark:border-gray-700 p-8">
+        <div className="bg-white/90 backdrop-blur-xl rounded-[28px] shadow-[0_24px_60px_-36px_rgba(76,67,105,0.55)] border border-white/80 p-8">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
             Create account
           </h2>

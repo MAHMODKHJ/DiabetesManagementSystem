@@ -147,7 +147,7 @@ const GlucoseTracker: React.FC = () => {
             { label: 'Maximum', value: `${Math.round(analytics.overall.maxGlucose)}`, unit: 'mg/dL' },
             { label: 'Total Readings', value: analytics.overall.totalReadings, unit: '' },
           ].map((stat) => (
-            <Card key={stat.label} padding="sm" className="text-center">
+            <Card key={stat.label} padding="sm" className="text-center bg-gradient-to-br from-[#F8FCFF] to-[#DDEDF6] border-[#DDEDF6] !shadow-[0_14px_32px_-26px_rgba(41,77,99,0.48)]">
               <p className="text-xs text-gray-500 dark:text-gray-400">{stat.label}</p>
               <p className="text-xl font-bold text-gray-900 dark:text-white mt-1">
                 {stat.value}
@@ -200,9 +200,10 @@ const GlucoseTracker: React.FC = () => {
         {loading ? (
           <LoadingSpinner text="Loading readings..." />
         ) : readings.length === 0 ? (
-          <div className="text-center py-12">
-            <BeakerIcon className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500 dark:text-gray-400">No readings yet. Add your first one!</p>
+          <div className="relative overflow-hidden text-center py-12 rounded-[20px] mx-4 my-4 bg-gradient-to-br from-[#F8FCFF] to-[#DDEDF6]">
+            <BeakerIcon className="relative w-12 h-12 text-[#557C96] mx-auto mb-3" />
+            <p className="relative font-bold text-[#243C4E]">Your glucose story starts here</p>
+            <p className="relative mt-1 text-sm text-[#667085]">Add your first reading to begin tracking.</p>
           </div>
         ) : (
           <>

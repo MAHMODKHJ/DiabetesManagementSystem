@@ -5,6 +5,7 @@ import Notification from '../models/Notification';
 import { AuthRequest } from '../middleware/auth';
 import logger from '../utils/logger';
 import User from '../models/User';
+import mongoose from 'mongoose';
 
 // Helper: check glucose and create alert notification
 const checkGlucoseAlert = async (userId: string, value: number, unit: string, readingId: string): Promise<void> => {
@@ -167,7 +168,7 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
       GlucoseReading.aggregate([
         {
           $match: {
-            userId: req.user!.id,
+            userId: new mongoose.Types.ObjectId(req.user!.id),
             measurementTime: { $gte: startDate },
           },
         },
@@ -192,7 +193,7 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
       GlucoseReading.aggregate([
         {
           $match: {
-            userId: req.user!.id,
+            userId: new mongoose.Types.ObjectId(req.user!.id),
             measurementTime: { $gte: startDate },
           },
         },
@@ -203,7 +204,7 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
       GlucoseReading.aggregate([
         {
           $match: {
-            userId: req.user!.id,
+            userId: new mongoose.Types.ObjectId(req.user!.id),
             measurementTime: { $gte: startDate },
           },
         },
@@ -224,7 +225,7 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
     const overallStats = await GlucoseReading.aggregate([
       {
         $match: {
-          userId: req.user!.id,
+          userId: new mongoose.Types.ObjectId(req.user!.id),
           measurementTime: { $gte: startDate },
         },
       },

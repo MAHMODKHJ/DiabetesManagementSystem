@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,24 +9,98 @@
     box-sizing: border-box;
   }
 
-  body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white;
+  html {
+    scroll-behavior: smooth;
   }
 
-  /* Custom scrollbar */
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: 'Nunito Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 8% 8%, rgba(247,201,220,.46), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(191,227,248,.50), transparent 30rem),
+      radial-gradient(circle at 72% 88%, rgba(249,231,168,.38), transparent 26rem),
+      linear-gradient(135deg, #FDF9FC 0%, #F5F1FC 48%, #F1F8FD 100%);
+    color: #26384A;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background:
+      radial-gradient(circle at 8% 8%, rgba(247,201,220,.14), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(191,227,248,.12), transparent 30rem),
+      linear-gradient(135deg, #1A2630 0%, #202936 100%);
+    color: #EDF3F6;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 3px solid rgba(181, 221, 245, 0.95);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #F8C8DC;
+    color: #35404a;
+  }
+
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-gray-100 dark:bg-gray-800;
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+    background: #d9dee2;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400 dark:bg-gray-500;
+    background: #b8c7cf;
+  }
+}
+
+@layer components {
+  /* Premium DiabetesManager visual system */
+  .pastel-page {
+    background:
+      radial-gradient(circle at 8% 8%, rgba(248, 200, 220, 0.48), transparent 22rem),
+      radial-gradient(circle at 88% 10%, rgba(181, 221, 245, 0.52), transparent 24rem),
+      radial-gradient(circle at 78% 88%, rgba(255, 242, 178, 0.42), transparent 22rem),
+      radial-gradient(circle at 18% 78%, rgba(229, 241, 235, 0.48), transparent 20rem),
+      linear-gradient(135deg, #FBFAFF 0%, #FFF9FC 38%, #F7FBFF 100%) !important;
+  }
+
+  .pastel-card,
+  .bg-white {
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow: 0 18px 46px -30px rgba(76, 67, 105, 0.38) !important;
+    backdrop-filter: blur(14px);
+  }
+
+  .dark .pastel-card,
+  .dark .bg-white {
+    background: rgba(43, 58, 70, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .soft-input {
+    @apply rounded-2xl border-[#e8dfe2] bg-white/90 px-4 py-3 text-[#35404a] shadow-sm transition-all duration-200;
   }
 }
 
@@ -35,4 +111,90 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep neutral and medical warning surfaces readable */
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-700,
+.bg-gray-800 {
+  border-color: #EAECF0;
+}
+
+.dark [class*="dark:bg-gray"] {
+  background-color: #FFFCFA !important;
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: #27343F !important;
+  border-color: #40505D;
+}
+
+.dark [class*="dark:text-white"] {
+  color: #F3F7F9 !important;
+}
+
+.dark [class*="dark:text-gray"] {
+  color: #B7C4CC !important;
+}
+
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl {
+  transition-property: background-color, border-color, box-shadow, transform;
+  transition-duration: 180ms;
+}
+
+button,
+[role="button"] {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+button:not(:disabled):hover,
+[role="button"]:hover {
+  filter: saturate(1.03);
+}
+
+input,
+select,
+textarea {
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px -22px rgba(76, 67, 105, 0.35);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #31404B !important;
+  color: #EDF3F6 !important;
+  border-color: #526270 !important;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #EDF3F6 !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-gray-400,
+.dark .text-gray-300 {
+  color: #B7C4CC !important;
 }

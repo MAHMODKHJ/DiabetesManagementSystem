@@ -121,9 +121,10 @@ const Notifications: React.FC = () => {
       {loading ? (
         <LoadingSpinner text="Loading notifications..." />
       ) : notifications.length === 0 ? (
-        <Card className="text-center py-16">
-          <BellIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
+        <Card className="relative overflow-hidden text-center py-16 bg-gradient-to-br from-[#FFF9FB] via-white to-[#FFF1F6]">
+          <div className="absolute -right-10 -bottom-10 h-28 w-28 rounded-full bg-[#FFF1F6]" />
+          <BellIcon className="relative w-16 h-16 text-[#A86F86] mx-auto mb-4" />
+          <h3 className="relative text-lg font-bold text-gray-900 dark:text-white mb-2">
             {filterUnread ? 'No unread notifications' : 'No notifications'}
           </h3>
           <p className="text-gray-500 dark:text-gray-400">You're all caught up!</p>

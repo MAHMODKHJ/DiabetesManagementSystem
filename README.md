@@ -312,3 +312,15 @@ DiabetesManagementSystem/
 ## License
 
 MIT
+
+---
+
+## Demo patient data (development only)
+
+From the workspace root, seed realistic synthetic records for the existing `demo@example.com` account:
+
+```bash
+npm run seed:demo
+```
+
+The seed only affects records marked as synthetic demonstration data for that account, is safe to rerun, and refuses to run when `NODE_ENV=production` or when the MongoDB URI is not the `diabetes_management` development database.

@@ -135,7 +135,7 @@ const Activities: React.FC = () => {
             { label: 'Calories Burned', value: `${Math.round(stats.totalCalories)} cal` },
             { label: 'Avg Duration', value: `${Math.round(stats.avgDuration)} min` },
           ].map((s) => (
-            <Card key={s.label} padding="sm" className="text-center">
+            <Card key={s.label} padding="sm" className="text-center bg-gradient-to-br from-[#F7FBF9] to-[#E5F1EB] border-[#E5F1EB]">
               <p className="text-xs text-gray-500 dark:text-gray-400">{s.label}</p>
               <p className="text-xl font-bold text-gray-900 dark:text-white mt-1">{s.value}</p>
             </Card>
@@ -160,10 +160,14 @@ const Activities: React.FC = () => {
       {loading ? (
         <LoadingSpinner text="Loading activities..." />
       ) : activities.length === 0 ? (
-        <Card className="text-center py-16">
-          <HeartIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No activities logged yet</h3>
-          <Button onClick={openAddModal} leftIcon={<PlusIcon className="w-4 h-4" />}>Log activity</Button>
+        <Card className="relative overflow-hidden text-center py-16 bg-gradient-to-br from-[#F7FBF9] via-white to-[#E5F1EB]">
+          <div className="absolute -left-10 -bottom-10 h-28 w-28 rounded-full bg-[#E5F1EB]" />
+          <HeartIcon className="relative w-16 h-16 text-[#416654] mx-auto mb-4" />
+          <h3 className="relative text-lg font-bold text-gray-900 dark:text-white mb-2">Start with a little movement</h3>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Log your first activity today!</p>
+          <Button onClick={openAddModal} leftIcon={<PlusIcon className="w-4 h-4" />} className="mt-4">
+            Log activity
+          </Button>
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
