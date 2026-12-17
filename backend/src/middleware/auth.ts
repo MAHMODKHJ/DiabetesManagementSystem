@@ -46,8 +46,12 @@ export const protect = async (
       res.status(401).json({ success: false, message: 'User no longer exists' });
       return;
     }
+    if (!user.isActive) {
+      res.status(401).json({ success: false, message: 'Account is deactivated' });
+      return;
+    }
 
-    req.user = { id: decoded.id, email: decoded.email, role: decoded.role };
+    req.user = { id: user._id.toString(), email: user.email, role: user.role };
     next();
   } catch (error) {
     logger.error(`Auth middleware error: ${error}`);

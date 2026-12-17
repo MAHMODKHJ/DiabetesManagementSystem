@@ -6,10 +6,14 @@ import { AuthRequest } from '../middleware/auth';
 import logger from '../utils/logger';
 import User from '../models/User';
 import mongoose from 'mongoose';
+import { toMgDl } from '../utils/healthCalculations';
 
 // Helper: check glucose and create alert notification
 const checkGlucoseAlert = async (userId: string, value: number, unit: string, readingId: string): Promise<void> => {
-  const mgValue = unit === 'mmol/L' ? value * 18.0182 : value;
+  const user = await User.findById(userId).select('notificationPreferences.glucoseAlerts');
+  if (user?.notificationPreferences.glucoseAlerts === false) return;
+  const mgValue = toMgDl(value, unit as 'mg/dL' | 'mmol/L');
+  await Notification.deleteMany({ relatedId: readingId, relatedModel: 'GlucoseReading' });
 
   if (mgValue < 70) {
     await Notification.create({
@@ -117,15 +121,17 @@ export const getGlucoseReading = async (req: AuthRequest, res: Response, next: N
 // @access  Private
 export const updateGlucoseReading = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const reading = await GlucoseReading.findOneAndUpdate(
-      { _id: req.params.id, userId: req.user!.id },
-      req.body,
-      { new: true, runValidators: true }
-    );
+    const reading = await GlucoseReading.findOne({ _id: req.params.id, userId: req.user!.id });
     if (!reading) {
       res.status(404).json({ success: false, message: 'Reading not found' });
       return;
     }
+    const allowed = ['glucoseValue', 'unit', 'measurementTime', 'context', 'notes', 'mealId', 'activityId'];
+    allowed.forEach((field) => {
+      if (req.body[field] !== undefined) reading.set(field, req.body[field]);
+    });
+    await reading.save();
+    await checkGlucoseAlert(req.user!.id, reading.glucoseValue, reading.unit, reading._id.toString());
     res.status(200).json({ success: true, message: 'Reading updated', data: reading });
   } catch (error) {
     next(error);
@@ -179,9 +185,9 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
               month: { $month: '$measurementTime' },
               day: { $dayOfMonth: '$measurementTime' },
             },
-            avgGlucose: { $avg: '$glucoseValue' },
-            minGlucose: { $min: '$glucoseValue' },
-            maxGlucose: { $max: '$glucoseValue' },
+            avgGlucose: { $avg: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
+            minGlucose: { $min: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
+            maxGlucose: { $max: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
             count: { $sum: 1 },
             date: { $first: '$measurementTime' },
           },
@@ -211,7 +217,7 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
         {
           $group: {
             _id: '$context',
-            avgGlucose: { $avg: '$glucoseValue' },
+            avgGlucose: { $avg: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
             count: { $sum: 1 },
           },
         },
@@ -232,9 +238,9 @@ export const getGlucoseAnalytics = async (req: AuthRequest, res: Response, next:
       {
         $group: {
           _id: null,
-          avgGlucose: { $avg: '$glucoseValue' },
-          minGlucose: { $min: '$glucoseValue' },
-          maxGlucose: { $max: '$glucoseValue' },
+          avgGlucose: { $avg: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
+          minGlucose: { $min: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
+          maxGlucose: { $max: { $cond: [{ $eq: ['$unit', 'mmol/L'] }, { $multiply: ['$glucoseValue', 18.0182] }, '$glucoseValue'] } },
           totalReadings: { $sum: 1 },
         },
       },

@@ -2,6 +2,7 @@ import { Response, NextFunction } from 'express';
 import { validationResult } from 'express-validator';
 import Meal from '../models/Meal';
 import { AuthRequest } from '../middleware/auth';
+import mongoose from 'mongoose';
 
 // @desc    Log meal
 // @route   POST /api/meals
@@ -75,15 +76,16 @@ export const getMeal = async (req: AuthRequest, res: Response, next: NextFunctio
 // @access  Private
 export const updateMeal = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const meal = await Meal.findOneAndUpdate(
-      { _id: req.params.id, userId: req.user!.id },
-      req.body,
-      { new: true, runValidators: true }
-    );
+    const meal = await Meal.findOne({ _id: req.params.id, userId: req.user!.id });
     if (!meal) {
       res.status(404).json({ success: false, message: 'Meal not found' });
       return;
     }
+    const allowed = ['mealType', 'mealTime', 'foodItems', 'notes', 'imageUrl'];
+    allowed.forEach((field) => {
+      if (req.body[field] !== undefined) meal.set(field, req.body[field]);
+    });
+    await meal.save();
     res.status(200).json({ success: true, message: 'Meal updated', data: meal });
   } catch (error) {
     next(error);
@@ -112,6 +114,7 @@ export const deleteMeal = async (req: AuthRequest, res: Response, next: NextFunc
 export const getMealAnalytics = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { period = '7d' } = req.query;
+    const userId = new mongoose.Types.ObjectId(req.user!.id);
     const now = new Date();
     let startDate: Date;
 
@@ -122,7 +125,7 @@ export const getMealAnalytics = async (req: AuthRequest, res: Response, next: Ne
 
     const [dailyNutrition, mealTypeDistribution, avgNutrition] = await Promise.all([
       Meal.aggregate([
-        { $match: { userId: req.user!.id, mealTime: { $gte: startDate } } },
+        { $match: { userId, mealTime: { $gte: startDate } } },
         {
           $group: {
             _id: {
@@ -141,12 +144,12 @@ export const getMealAnalytics = async (req: AuthRequest, res: Response, next: Ne
       ]),
 
       Meal.aggregate([
-        { $match: { userId: req.user!.id, mealTime: { $gte: startDate } } },
+        { $match: { userId, mealTime: { $gte: startDate } } },
         { $group: { _id: '$mealType', count: { $sum: 1 }, avgCarbs: { $avg: '$totalCarbohydrates' } } },
       ]),
 
       Meal.aggregate([
-        { $match: { userId: req.user!.id, mealTime: { $gte: startDate } } },
+        { $match: { userId, mealTime: { $gte: startDate } } },
         {
           $group: {
             _id: null,

@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { classifyGlucose } from '../utils/healthCalculations';
 
 export type GlucoseStatus = 'low' | 'normal' | 'high' | 'very_high' | 'very_low';
 export type MeasurementContext =
@@ -75,14 +76,7 @@ const glucoseReadingSchema = new Schema<IGlucoseReading>(
 
 // Calculate status before saving based on mg/dL thresholds
 glucoseReadingSchema.pre('save', function (next) {
-  const value =
-    this.unit === 'mmol/L' ? this.glucoseValue * 18.0182 : this.glucoseValue;
-
-  if (value < 54) this.status = 'very_low';
-  else if (value < 70) this.status = 'low';
-  else if (value <= 180) this.status = 'normal';
-  else if (value <= 250) this.status = 'high';
-  else this.status = 'very_high';
+  this.status = classifyGlucose(this.glucoseValue, this.unit);
 
   next();
 });

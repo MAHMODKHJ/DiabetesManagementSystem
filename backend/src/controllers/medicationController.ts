@@ -3,6 +3,7 @@ import { validationResult } from 'express-validator';
 import Medication from '../models/Medication';
 import Notification from '../models/Notification';
 import { AuthRequest } from '../middleware/auth';
+import { expectedMedicationOccurrences } from '../utils/healthCalculations';
 
 // @desc    Add medication
 // @route   POST /api/medications
@@ -17,12 +18,12 @@ export const addMedication = async (req: AuthRequest, res: Response, next: NextF
 
     const medication = await Medication.create({ ...req.body, userId: req.user!.id });
 
-    // Schedule medication reminders if enabled
+    // Confirm reminder configuration. Due reminder events are created by the scheduler.
     if (medication.reminderEnabled) {
       await Notification.create({
         userId: req.user!.id,
-        type: 'medication_reminder',
-        title: `Medication Added: ${medication.medicationName}`,
+        type: 'system',
+        title: `Medication added: ${medication.medicationName}`,
         message: `Reminders set for ${medication.medicationName} - ${medication.dosage} ${medication.dosageUnit}. Take at: ${medication.intakeTimes.join(', ')}`,
         severity: 'info',
         relatedId: medication._id as any,
@@ -73,6 +74,11 @@ export const getMedication = async (req: AuthRequest, res: Response, next: NextF
 // @access  Private
 export const updateMedication = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, errors: errors.array() });
+      return;
+    }
     const medication = await Medication.findOneAndUpdate(
       { _id: req.params.id, userId: req.user!.id },
       req.body,
@@ -118,6 +124,10 @@ export const markMedicationTaken = async (req: AuthRequest, res: Response, next:
     }
 
     const logDate = new Date(date || Date.now());
+    if (Number.isNaN(logDate.getTime())) {
+      res.status(400).json({ success: false, message: 'Invalid medication intake date' });
+      return;
+    }
     const dayStart = new Date(logDate.setHours(0, 0, 0, 0));
     const dayEnd = new Date(logDate.setHours(23, 59, 59, 999));
 
@@ -159,7 +169,9 @@ export const getMedicationAdherence = async (req: AuthRequest, res: Response, ne
     const adherenceData = medications.map((med) => {
       const logsInPeriod = med.takenLog.filter((log) => log.date >= startDate);
       const takenCount = logsInPeriod.filter((log) => log.taken).length;
-      const totalExpected = logsInPeriod.length;
+      const totalExpected = expectedMedicationOccurrences(
+        med.frequency, med.intakeTimes, med.startDate, med.endDate, startDate, new Date()
+      );
 
       return {
         medicationId: med._id,
@@ -167,7 +179,7 @@ export const getMedicationAdherence = async (req: AuthRequest, res: Response, ne
         dosage: med.dosage,
         takenCount,
         totalExpected,
-        adherenceRate: totalExpected > 0 ? Math.round((takenCount / totalExpected) * 100) : 0,
+        adherenceRate: totalExpected > 0 ? Math.min(100, Math.round((takenCount / totalExpected) * 100)) : 0,
       };
     });
 

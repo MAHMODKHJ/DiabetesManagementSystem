@@ -9,6 +9,7 @@ import dotenv from 'dotenv';
 import connectDB from './config/database';
 import logger from './utils/logger';
 import { errorHandler, notFound } from './middleware/errorHandler';
+import { startMedicationReminderScheduler } from './services/medicationReminderService';
 
 // Route imports
 import authRoutes from './routes/auth';
@@ -21,6 +22,12 @@ import reportRoutes from './routes/reports';
 
 // Load environment variables
 dotenv.config();
+
+const jwtSecret = process.env.JWT_SECRET || '';
+if (process.env.NODE_ENV === 'production' &&
+    (jwtSecret.length < 32 || jwtSecret.includes('change_in_production'))) {
+  throw new Error('Production JWT_SECRET must be a non-placeholder secret of at least 32 characters');
+}
 
 // Connect to MongoDB
 connectDB();
@@ -120,6 +127,8 @@ const server = app.listen(PORT, () => {
   logger.info(`Health check: http://localhost:${PORT}/api/health`);
 });
 
+const reminderTimer = process.env.NODE_ENV !== 'test' ? startMedicationReminderScheduler() : undefined;
+
 // A closed console (e.g. the dev runner exited) must not take the API down; logs still go to files
 const ignoreBrokenPipe = (err: NodeJS.ErrnoException) => {
   if (err.code !== 'EPIPE') throw err;
@@ -132,6 +141,13 @@ process.on('unhandledRejection', (err: Error) => {
   logger.error(`Unhandled Rejection: ${err.message}`);
   server.close(() => process.exit(1));
 });
+
+const shutdown = () => {
+  if (reminderTimer) clearInterval(reminderTimer);
+  server.close(() => process.exit(0));
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
 
 // Handle uncaught exceptions
 process.on('uncaughtException', (err: Error) => {

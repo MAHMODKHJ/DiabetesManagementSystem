@@ -19,6 +19,11 @@ const mealValidation = [
     .withMessage('Invalid meal type'),
   body('foodItems').isArray({ min: 1 }).withMessage('At least one food item is required'),
   body('foodItems.*.name').notEmpty().withMessage('Food item name is required'),
+  body('foodItems.*.calories').optional().isFloat({ min: 0 }),
+  body('foodItems.*.carbohydrates').optional().isFloat({ min: 0 }),
+  body('foodItems.*.sugar').optional().isFloat({ min: 0 }),
+  body('foodItems.*.protein').optional().isFloat({ min: 0 }),
+  body('foodItems.*.fat').optional().isFloat({ min: 0 }),
   body('mealTime').optional().isISO8601().withMessage('Invalid meal time format'),
 ];
 
@@ -30,7 +35,7 @@ router.route('/')
   .post(mealValidation, auditLog('CREATE', 'Meal'), addMeal);
 router.route('/:id')
   .get(getMeal)
-  .put(auditLog('UPDATE', 'Meal'), updateMeal)
+  .put(mealValidation, auditLog('UPDATE', 'Meal'), updateMeal)
   .delete(auditLog('DELETE', 'Meal'), deleteMeal);
 
 export default router;

@@ -1,4 +1,5 @@
 import mongoose, { Document, Schema } from 'mongoose';
+import { sumNutrition } from '../utils/healthCalculations';
 
 export interface IFoodItem {
   name: string;
@@ -94,15 +95,10 @@ const mealSchema = new Schema<IMeal>(
 // Auto-calculate totals before saving
 mealSchema.pre('save', function (next) {
   if (this.foodItems.length > 0) {
-    this.totalCarbohydrates = this.foodItems.reduce(
-      (sum, item) => sum + (item.carbohydrates || 0),
-      0
-    );
-    this.totalSugar = this.foodItems.reduce((sum, item) => sum + (item.sugar || 0), 0);
-    this.totalCalories = this.foodItems.reduce(
-      (sum, item) => sum + (item.calories || 0),
-      0
-    );
+    const totals = sumNutrition(this.foodItems);
+    this.totalCarbohydrates = totals.carbohydrates;
+    this.totalSugar = totals.sugar;
+    this.totalCalories = totals.calories;
 
     // Classify glucose impact by carbohydrate content
     if (this.totalCarbohydrates < 30) this.glucoseImpact = 'low';

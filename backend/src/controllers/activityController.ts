@@ -2,6 +2,7 @@ import { Response, NextFunction } from 'express';
 import { validationResult } from 'express-validator';
 import Activity from '../models/Activity';
 import { AuthRequest } from '../middleware/auth';
+import mongoose from 'mongoose';
 
 // @desc    Log activity
 // @route   POST /api/activities
@@ -58,6 +59,11 @@ export const getActivities = async (req: AuthRequest, res: Response, next: NextF
 // @access  Private
 export const updateActivity = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, errors: errors.array() });
+      return;
+    }
     const activity = await Activity.findOneAndUpdate(
       { _id: req.params.id, userId: req.user!.id },
       req.body,
@@ -95,6 +101,7 @@ export const deleteActivity = async (req: AuthRequest, res: Response, next: Next
 export const getActivityAnalytics = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { period = '7d' } = req.query;
+    const userId = new mongoose.Types.ObjectId(req.user!.id);
     const now = new Date();
     let startDate: Date;
 
@@ -105,7 +112,7 @@ export const getActivityAnalytics = async (req: AuthRequest, res: Response, next
 
     const [dailyActivity, activityTypeDistribution, totalStats] = await Promise.all([
       Activity.aggregate([
-        { $match: { userId: req.user!.id, activityDate: { $gte: startDate } } },
+        { $match: { userId, activityDate: { $gte: startDate } } },
         {
           $group: {
             _id: {
@@ -113,7 +120,7 @@ export const getActivityAnalytics = async (req: AuthRequest, res: Response, next
               month: { $month: '$activityDate' },
               day: { $dayOfMonth: '$activityDate' },
             },
-            totalDuration: { $sum: '$duration' },
+            totalDuration: { $sum: { $cond: [{ $eq: ['$durationUnit', 'hours'] }, { $multiply: ['$duration', 60] }, '$duration'] } },
             totalCalories: { $sum: '$caloriesBurned' },
             activityCount: { $sum: 1 },
             date: { $first: '$activityDate' },
@@ -123,12 +130,12 @@ export const getActivityAnalytics = async (req: AuthRequest, res: Response, next
       ]),
 
       Activity.aggregate([
-        { $match: { userId: req.user!.id, activityDate: { $gte: startDate } } },
+        { $match: { userId, activityDate: { $gte: startDate } } },
         {
           $group: {
             _id: '$activityType',
             count: { $sum: 1 },
-            totalDuration: { $sum: '$duration' },
+            totalDuration: { $sum: { $cond: [{ $eq: ['$durationUnit', 'hours'] }, { $multiply: ['$duration', 60] }, '$duration'] } },
             totalCalories: { $sum: '$caloriesBurned' },
           },
         },
@@ -136,14 +143,14 @@ export const getActivityAnalytics = async (req: AuthRequest, res: Response, next
       ]),
 
       Activity.aggregate([
-        { $match: { userId: req.user!.id, activityDate: { $gte: startDate } } },
+        { $match: { userId, activityDate: { $gte: startDate } } },
         {
           $group: {
             _id: null,
-            totalDuration: { $sum: '$duration' },
+            totalDuration: { $sum: { $cond: [{ $eq: ['$durationUnit', 'hours'] }, { $multiply: ['$duration', 60] }, '$duration'] } },
             totalCalories: { $sum: '$caloriesBurned' },
             totalActivities: { $sum: 1 },
-            avgDuration: { $avg: '$duration' },
+            avgDuration: { $avg: { $cond: [{ $eq: ['$durationUnit', 'hours'] }, { $multiply: ['$duration', 60] }, '$duration'] } },
           },
         },
       ]),

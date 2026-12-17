@@ -17,7 +17,7 @@ export const register = async (req: Request, res: Response, next: NextFunction):
       return;
     }
 
-    const { name, email, password, role, diabetesType, dateOfBirth, phone } = req.body;
+    const { name, email, password, diabetesType, dateOfBirth, phone } = req.body;
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -29,7 +29,8 @@ export const register = async (req: Request, res: Response, next: NextFunction):
       name,
       email,
       password,
-      role: role || 'patient',
+      // Privileged roles are provisioned administratively, never self-assigned.
+      role: 'patient',
       diabetesType,
       dateOfBirth,
       phone,
@@ -156,8 +157,18 @@ export const updateSettings = async (req: AuthRequest, res: Response, next: Next
     const { notificationPreferences, settings } = req.body;
 
     const updateData: Record<string, any> = {};
-    if (notificationPreferences) updateData.notificationPreferences = notificationPreferences;
-    if (settings) updateData.settings = settings;
+    const allowedPreferences = ['emailNotifications', 'glucoseAlerts', 'medicationReminders', 'weeklyReports'];
+    const allowedSettings = ['theme', 'language', 'glucoseUnit', 'fontSize'];
+    if (notificationPreferences) {
+      for (const key of allowedPreferences) {
+        if (notificationPreferences[key] !== undefined) updateData[`notificationPreferences.${key}`] = notificationPreferences[key];
+      }
+    }
+    if (settings) {
+      for (const key of allowedSettings) {
+        if (settings[key] !== undefined) updateData[`settings.${key}`] = settings[key];
+      }
+    }
 
     const user = await User.findByIdAndUpdate(req.user!.id, updateData, {
       new: true,
@@ -175,6 +186,11 @@ export const updateSettings = async (req: AuthRequest, res: Response, next: Next
 // @access  Private
 export const changePassword = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, errors: errors.array() });
+      return;
+    }
     const { currentPassword, newPassword } = req.body;
 
     const user = await User.findById(req.user!.id).select('+password');
@@ -198,6 +214,11 @@ export const changePassword = async (req: AuthRequest, res: Response, next: Next
 // @access  Private
 export const shareWithUser = async (req: AuthRequest, res: Response, next: NextFunction): Promise<void> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, errors: errors.array() });
+      return;
+    }
     const { shareWithEmail } = req.body;
 
     const targetUser = await User.findOne({ email: shareWithEmail });
@@ -209,6 +230,14 @@ export const shareWithUser = async (req: AuthRequest, res: Response, next: NextF
     const patient = await User.findById(req.user!.id);
     if (!patient) {
       res.status(404).json({ success: false, message: 'Patient not found' });
+      return;
+    }
+    if (patient.role !== 'patient') {
+      res.status(403).json({ success: false, message: 'Only patients can share their health data' });
+      return;
+    }
+    if (!['doctor', 'family'].includes(targetUser.role) || targetUser._id.equals(patient._id)) {
+      res.status(400).json({ success: false, message: 'Data can only be shared with a doctor or family account' });
       return;
     }
 
@@ -235,6 +264,11 @@ export const shareWithUser = async (req: AuthRequest, res: Response, next: NextF
 // @access  Public
 export const forgotPassword = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({ success: false, errors: errors.array() });
+      return;
+    }
     const { email } = req.body;
 
     const user = await User.findOne({ email });

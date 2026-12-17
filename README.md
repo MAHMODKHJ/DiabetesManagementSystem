@@ -81,6 +81,17 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Backend quality checks
+
+```bash
+npm ci --prefix backend
+npm run build --prefix backend
+npm run lint --prefix backend
+npm test --prefix backend
+```
+
+The backend audit, requirement matrix, verified results, known conflicts, and environment blockers are documented in [`backend/BACKEND_COMPLIANCE.md`](backend/BACKEND_COMPLIANCE.md).
+
 ---
 
 ## Docker Setup

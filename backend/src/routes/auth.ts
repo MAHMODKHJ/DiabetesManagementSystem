@@ -25,7 +25,7 @@ const registerValidation = [
     .withMessage('Password must be at least 8 characters')
     .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/)
     .withMessage('Password must contain uppercase, lowercase, and a number'),
-  body('role').optional().isIn(['patient', 'doctor', 'family']),
+  body('role').optional().equals('patient').withMessage('Public registration only supports patient accounts'),
 ];
 
 const loginValidation = [
@@ -40,7 +40,10 @@ router.put('/reset-password/:token', body('password').isLength({ min: 8 }).withM
 router.get('/me', protect, getMe);
 router.put('/profile', protect, updateProfile);
 router.put('/settings', protect, updateSettings);
-router.put('/change-password', protect, changePassword);
-router.post('/share', protect, shareWithUser);
+router.put('/change-password', protect,
+  body('currentPassword').notEmpty(),
+  body('newPassword').isLength({ min: 8 }).matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/),
+  changePassword);
+router.post('/share', protect, body('shareWithEmail').isEmail().normalizeEmail(), shareWithUser);
 
 export default router;
