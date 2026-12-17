@@ -28,11 +28,14 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pastel-page flex items-center justify-center p-4">
-      <div className="w-full max-w-md animate-float-in">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#FFF1F6] via-[#F7F4FF] to-[#DDEDF6] flex items-center justify-center p-4">
+      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#F8C8DC]/45 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-[#B5DDF5]/45 blur-3xl" />
+
+      <div className="relative z-10 w-full max-w-md animate-float-in">
         {/* Logo */}
         <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#F8C8DC] rounded-[1.35rem] shadow-[0_14px_30px_-16px_rgba(181,112,141,.8)] mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#F8C8DC] to-[#B5DDF5] rounded-[1.35rem] shadow-[0_14px_30px_-16px_rgba(112,94,146,.55)] mb-4 ring-4 ring-white/50">
             <HeartIcon className="w-8 h-8 text-[#714a5a]" />
           </div>
           <h1 className="text-3xl font-extrabold tracking-tight text-[#35404a] dark:text-white">

@@ -159,9 +159,10 @@ const Medications: React.FC = () => {
       {loading ? (
         <LoadingSpinner text="Loading medications..." />
       ) : medications.length === 0 ? (
-        <Card className="text-center py-16">
-          <ClipboardDocumentListIcon className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">No medications yet</h3>
+        <Card className="relative overflow-hidden text-center py-16 bg-gradient-to-br from-[#FAF8FF] via-white to-[#EEEAFB]">
+          <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#EEEAFB]" />
+          <ClipboardDocumentListIcon className="relative w-16 h-16 text-[#75659A] mx-auto mb-4" />
+          <h3 className="relative text-lg font-bold text-gray-900 dark:text-white mb-2">Build your medication plan</h3>
           <p className="text-gray-500 dark:text-gray-400 mb-6">Start by adding your prescribed medications</p>
           <Button onClick={openAddModal} leftIcon={<PlusIcon className="w-4 h-4" />}>
             Add Medication

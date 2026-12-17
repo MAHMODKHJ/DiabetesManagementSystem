@@ -25,9 +25,9 @@ const Card: React.FC<CardProps> = ({
   <div
     onClick={onClick}
     className={`
-      pastel-card bg-[#FFFCFA] border border-[#EAECF0]
+      pastel-card bg-white/95 border border-white/80
       ${paddingClasses[padding]}
-      ${hover ? 'hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 cursor-pointer' : 'transition-all duration-300'}
+      ${hover ? 'hover:shadow-[0_22px_44px_-24px_rgba(91,76,99,0.38)] hover:-translate-y-1 transition-all duration-300 cursor-pointer' : 'transition-all duration-300'}
       ${onClick ? 'cursor-pointer' : ''}
       ${className}
     `}

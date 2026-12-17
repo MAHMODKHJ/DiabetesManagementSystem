@@ -62,9 +62,9 @@ const Modal: React.FC<ModalProps> = ({
         ref={modalRef}
         className={`
           relative w-full ${sizeClasses[size]}
-          bg-[#FFFCFA] dark:bg-[#FFFCFA]
-          rounded-2xl shadow-2xl
-          border border-[#EAECF0] dark:border-[#EAECF0]
+          bg-gradient-to-br from-[#FFFFFF] to-[#F9FCFF] dark:bg-[#2B3A46]
+          rounded-[24px] shadow-[0_28px_70px_-32px_rgba(36,60,78,0.55)]
+          border border-white/90 dark:border-white/10
           animate-fade-in
           max-h-[90vh] flex flex-col
         `}

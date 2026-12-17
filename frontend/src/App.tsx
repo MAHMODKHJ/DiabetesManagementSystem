@@ -14,12 +14,12 @@ import ResetPassword from './pages/auth/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import GlucoseTracker from './pages/GlucoseTracker';
 import Medications from './pages/Medications';
-import Meals from './pages/Meals';
 import Activities from './pages/Activities';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
 import Profile from './pages/Profile';
 import Notifications from './pages/Notifications';
+import NutritionDiary from './pages/NutritionDiary';
 
 // ─── Protected Route ──────────────────────────────────────────────────────────
 const ProtectedRoute: React.FC = () => {
@@ -62,7 +62,7 @@ const AppRoutes: React.FC = () => (
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/glucose" element={<GlucoseTracker />} />
       <Route path="/medications" element={<Medications />} />
-      <Route path="/meals" element={<Meals />} />
+      <Route path="/meals" element={<NutritionDiary />} />
       <Route path="/activities" element={<Activities />} />
       <Route path="/reports" element={<Reports />} />
       <Route path="/notifications" element={<Notifications />} />

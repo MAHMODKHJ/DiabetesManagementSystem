@@ -17,11 +17,21 @@
     margin: 0;
     min-width: 320px;
     font-family: 'Nunito Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    @apply bg-[#fdf8f9] text-[#35404a] antialiased;
+    background:
+      radial-gradient(circle at 8% 8%, rgba(247,201,220,.46), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(191,227,248,.50), transparent 30rem),
+      radial-gradient(circle at 72% 88%, rgba(249,231,168,.38), transparent 26rem),
+      linear-gradient(135deg, #FDF9FC 0%, #F5F1FC 48%, #F1F8FD 100%);
+    color: #26384A;
+    -webkit-font-smoothing: antialiased;
   }
 
   .dark body {
-    @apply bg-[#FFFCFA] text-[#35404a];
+    background:
+      radial-gradient(circle at 8% 8%, rgba(247,201,220,.14), transparent 28rem),
+      radial-gradient(circle at 92% 12%, rgba(191,227,248,.12), transparent 30rem),
+      linear-gradient(135deg, #1A2630 0%, #202936 100%);
+    color: #EDF3F6;
   }
 
   button,
@@ -64,30 +74,29 @@
 }
 
 @layer components {
+  /* Premium DiabetesManager visual system */
   .pastel-page {
     background:
-      radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.62), transparent 24rem),
-      radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.68), transparent 24rem),
-      radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.48), transparent 20rem),
-      linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%);
+      radial-gradient(circle at 8% 8%, rgba(248, 200, 220, 0.48), transparent 22rem),
+      radial-gradient(circle at 88% 10%, rgba(181, 221, 245, 0.52), transparent 24rem),
+      radial-gradient(circle at 78% 88%, rgba(255, 242, 178, 0.42), transparent 22rem),
+      radial-gradient(circle at 18% 78%, rgba(229, 241, 235, 0.48), transparent 20rem),
+      linear-gradient(135deg, #FBFAFF 0%, #FFF9FC 38%, #F7FBFF 100%) !important;
   }
 
-  .dark .pastel-page {
-    background:
-      radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.42), transparent 24rem),
-      radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.48), transparent 24rem),
-      radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.34), transparent 20rem),
-      linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%);
+  .pastel-card,
+  .bg-white {
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.88) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow: 0 18px 46px -30px rgba(76, 67, 105, 0.38) !important;
+    backdrop-filter: blur(14px);
   }
 
-  .pastel-card {
-    @apply rounded-3xl border border-white/70 shadow-card;
-    background: rgba(255, 252, 250, 0.92);
-  }
-
-  .dark .pastel-card {
-    @apply border-[#eadfe2];
-    background: rgba(255, 252, 250, 0.96);
+  .dark .pastel-card,
+  .dark .bg-white {
+    background: rgba(43, 58, 70, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
   }
 
   .soft-input {
@@ -113,62 +122,6 @@
   }
 }
 
-/* Cross-page WCAG AA contrast normalization */
-h1, h2, h3, h4, h5, h6,
-label,
-.text-gray-900,
-.text-gray-800,
-.text-gray-700 {
-  color: #344054 !important;
-}
-
-.text-gray-600,
-.text-gray-500,
-.text-gray-400,
-.text-gray-300 {
-  color: #667085 !important;
-}
-
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]),
-select,
-textarea {
-  background-color: #F5F9FD !important;
-  color: #344054 !important;
-  border-color: #D0D5DD !important;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #667085 !important;
-  opacity: 1;
-}
-
-.pastel-card,
-.bg-white {
-  background-color: #FFFCFA !important;
-  border-color: #EAECF0;
-}
-
-.pastel-card {
-  border: 1px solid #EAECF0 !important;
-  box-shadow: 0 10px 28px -18px rgba(52, 64, 84, 0.32) !important;
-}
-
-.dark .pastel-card,
-.dark .bg-white {
-  background-color: #FFFCFA !important;
-  border-color: #EAECF0 !important;
-}
-
-.dark body,
-.dark .pastel-page {
-  background:
-    radial-gradient(circle at 8% 6%, rgba(248, 200, 220, 0.42), transparent 24rem),
-    radial-gradient(circle at 92% 12%, rgba(181, 221, 245, 0.48), transparent 24rem),
-    radial-gradient(circle at 72% 92%, rgba(255, 242, 178, 0.34), transparent 20rem),
-    linear-gradient(135deg, #FFFCFA 0%, #fffafb 48%, #f9fdff 100%) !important;
-}
-
 /* Keep neutral and medical warning surfaces readable */
 .bg-gray-50,
 .bg-gray-100,
@@ -181,10 +134,67 @@ textarea::placeholder {
   background-color: #FFFCFA !important;
 }
 
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: #27343F !important;
+  border-color: #40505D;
+}
+
 .dark [class*="dark:text-white"] {
-  color: #344054 !important;
+  color: #F3F7F9 !important;
 }
 
 .dark [class*="dark:text-gray"] {
-  color: #667085 !important;
+  color: #B7C4CC !important;
+}
+
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl {
+  transition-property: background-color, border-color, box-shadow, transform;
+  transition-duration: 180ms;
+}
+
+button,
+[role="button"] {
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+button:not(:disabled):hover,
+[role="button"]:hover {
+  filter: saturate(1.03);
+}
+
+input,
+select,
+textarea {
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px -22px rgba(76, 67, 105, 0.35);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #31404B !important;
+  color: #EDF3F6 !important;
+  border-color: #526270 !important;
+}
+
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 {
+  color: #EDF3F6 !important;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-gray-400,
+.dark .text-gray-300 {
+  color: #B7C4CC !important;
 }

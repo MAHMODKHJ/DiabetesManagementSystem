@@ -35,6 +35,14 @@ module.exports = {
           border: '#dceaf1',
           card: '#FFFCFA',
         },
+        wellness: {
+          pink: '#FFF1F6',
+          blue: '#DDEDF6',
+          yellow: '#FFF5D7',
+          mint: '#E5F1EB',
+          lavender: '#EEEAFB',
+          ink: '#243C4E',
+        },
       },
       fontFamily: {
         sans: ['Nunito Sans', 'Inter', 'system-ui', 'sans-serif'],

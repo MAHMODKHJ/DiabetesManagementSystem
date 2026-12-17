@@ -8,7 +8,8 @@
     "mobile": "npm start --prefix mobile",
     "dev": "node scripts/dev.js",
     "dev:web": "concurrently -k -n backend,web -c blue,green \"npm run backend\" \"npm run frontend\"",
-    "dev:all": "concurrently -k -n backend,web,mobile -c blue,green,magenta \"npm run backend\" \"npm run frontend\" \"npm run mobile\""
+    "dev:all": "concurrently -k -n backend,web,mobile -c blue,green,magenta \"npm run backend\" \"npm run frontend\" \"npm run mobile\"",
+    "seed:demo": "npm run seed:demo --prefix backend"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

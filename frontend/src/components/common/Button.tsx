@@ -14,7 +14,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#91cbe9] hover:bg-[#78bcde] active:bg-[#63acd1] text-[#274150] shadow-[0_8px_20px_-10px_rgba(91,156,191,0.75)] disabled:bg-[#d5eaf5]',
+    'bg-gradient-to-r from-[#294D63] to-[#668DA5] hover:from-[#243F52] hover:to-[#557C96] active:scale-[0.98] text-white shadow-[0_12px_24px_-14px_rgba(41,77,99,0.8)] disabled:bg-[#AABAC4]',
   secondary:
     'bg-[#FFFCFA] hover:bg-[#FFF2B2]/60 text-[#4c5962] border border-[#eadfe2] shadow-sm disabled:opacity-50',
   danger:

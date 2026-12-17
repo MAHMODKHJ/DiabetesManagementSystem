@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import {
@@ -11,17 +11,30 @@ import {
   ArrowRightOnRectangleIcon,
   Cog6ToothIcon,
   ChevronDownIcon,
+  HeartIcon,
+  BeakerIcon,
+  ClipboardDocumentListIcon,
+  FireIcon,
+  Squares2X2Icon,
+  XMarkIcon,
 } from '@heroicons/react/24/outline';
 import reportService from '../../services/reportService';
 import { Notification } from '../../types';
 import { formatDistanceToNow } from 'date-fns';
 
 interface NavbarProps {
-  onMenuClick: () => void;
   pageTitle?: string;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onMenuClick, pageTitle }) => {
+const primaryNav = [
+  { label: 'Overview', to: '/dashboard', icon: Squares2X2Icon },
+  { label: 'Glucose', to: '/glucose', icon: BeakerIcon },
+  { label: 'Medications', to: '/medications', icon: ClipboardDocumentListIcon },
+  { label: 'Nutrition', to: '/meals', icon: FireIcon },
+  { label: 'Activity', to: '/activities', icon: HeartIcon },
+];
+
+const Navbar: React.FC<NavbarProps> = ({ pageTitle }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -29,6 +42,7 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuClick, pageTitle }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [showNotifications, setShowNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const notifRef = useRef<HTMLDivElement>(null);
   const userRef = useRef<HTMLDivElement>(null);
 
@@ -76,26 +90,68 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuClick, pageTitle }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FFFCFA]/92 backdrop-blur-xl border-b border-[#F1E7EA] shadow-[0_8px_24px_-22px_rgba(91,76,99,0.4)]">
-      <div className="flex items-center justify-between h-16 px-4 lg:px-6">
+    <header className="sticky top-0 z-40 border-b border-white/70 bg-white/75 backdrop-blur-2xl shadow-[0_10px_30px_-28px_rgba(76,67,105,0.5)] dark:border-white/10 dark:bg-[#24323D]/90">
+      <div className="grid h-16 items-center px-4 lg:grid-cols-[minmax(220px,1fr)_auto_minmax(220px,1fr)] lg:px-6 sm:grid-cols-[1fr_auto] sm:px-6">
         {/* Left side */}
         <div className="flex items-center gap-4">
-          <button
-            onClick={onMenuClick}
-            className="lg:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            aria-label="Open menu"
-          >
-            <Bars3Icon className="w-6 h-6" />
-          </button>
-          {pageTitle && (
-            <h2 className="text-lg font-semibold text-gray-800 dark:text-white hidden sm:block">
-              {pageTitle}
-            </h2>
-          )}
+          {/* Brand and mobile menu */}
+          <div className="flex items-center gap-3 min-w-fit">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden p-2 rounded-xl text-[#64748B] hover:bg-[#F7C9DC]/35 transition-colors"
+              aria-label="Open menu"
+            >
+              {mobileMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
+            </button>
+            <button onClick={() => navigate('/dashboard')} className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-gradient-to-br from-[#F7C9DC] via-[#DCCFF8] to-[#BFE3F8] text-[#8868A6] shadow-[0_12px_24px_-16px_rgba(136,104,166,0.7)] ring-2 ring-white/70">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 20S4 15.2 4 8.8C4 6.3 5.8 4.5 8.2 4.5c1.5 0 2.8.7 3.8 2.1 1-1.4 2.3-2.1 3.8-2.1C18.2 4.5 20 6.3 20 8.8 20 15.2 12 20 12 20Z"
+                    fill="currentColor"
+                    fillOpacity=".18"
+                  />
+                  <path
+                    d="M12 20S4 15.2 4 8.8C4 6.3 5.8 4.5 8.2 4.5c1.5 0 2.8.7 3.8 2.1 1-1.4 2.3-2.1 3.8-2.1C18.2 4.5 20 6.3 20 8.8 20 15.2 12 20 12 20Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M3.5 12h4l1.5-3 2.2 6 1.8-3h7.5"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+              <span className="hidden sm:block text-left">
+                <span className="block text-sm font-extrabold text-[#26384A]">DiabetesManager</span>
+                <span className="block text-[10px] font-bold text-[#64748B]">Health companion</span>
+              </span>
+            </button>
+          </div>
         </div>
 
+        {/* Center navigation links */}
+        <nav className="hidden lg:flex items-center justify-evenly gap-1 justify-self-center rounded-2xl bg-white/60 px-1.5 py-1 ring-1 ring-white/80">
+          {primaryNav.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition-all
+                ${isActive ? 'bg-gradient-to-r from-[#FBE4EF] to-[#DDEDF6] text-[#8868A6] shadow-sm' : 'text-[#64748B] hover:bg-white/80 hover:text-[#26384A]'}`
+              }
+            >
+              <item.icon className="h-4 w-4" />
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
         {/* Right side actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2 justify-self-end">
           {/* Theme toggle */}
           <button
             onClick={toggleTheme}
@@ -215,6 +271,55 @@ const Navbar: React.FC<NavbarProps> = ({ onMenuClick, pageTitle }) => {
           </div>
         </div>
       </div>
+
+      {/* Mobile menu */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 bg-white dark:bg-gray-900 bg-opacity-95 dark:bg-opacity-95 backdrop-blur-md">
+          <div className="flex items-center justify-between h-16 px-4 border-b border-gray-200 dark:border-gray-700">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                {user?.name?.charAt(0).toUpperCase() || 'U'}
+              </div>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                {user?.name}
+              </span>
+            </div>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Close menu"
+            >
+              <XMarkIcon className="w-6 h-6" />
+            </button>
+          </div>
+          <div className="flex flex-col gap-1 py-4">
+            {primaryNav.map((item) => (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 text-sm font-medium transition-colors py-2 px-4
+                  ${isActive ? 'text-primary-600 dark:text-primary-400' : 'text-gray-700 dark:text-gray-300'}
+                  hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg`
+                }
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <item.icon className="w-5 h-5" />
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <div className="px-4 py-2 border-t border-gray-200 dark:border-gray-700">
+            <button
+              onClick={logout}
+              className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+            >
+              <ArrowRightOnRectangleIcon className="w-4 h-4" />
+              Logout
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

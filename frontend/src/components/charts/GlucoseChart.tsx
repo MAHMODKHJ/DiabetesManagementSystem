@@ -57,13 +57,20 @@ const GlucoseChart: React.FC<GlucoseChartProps> = ({
   targetMax = 180,
   height = 280,
 }) => {
-  const formattedData = data.map((d) => ({
-    ...d,
-    date: d.date,
-    label: format(new Date(d.date), 'MMM d'),
-  }));
+  const formattedData = data
+    .map((d) => {
+      const date = new Date(d.date);
+      return {
+        ...d,
+        avgGlucose: Number(d.avgGlucose),
+        date: d.date,
+        label: Number.isNaN(date.getTime()) ? d.date : format(date, 'MMM d'),
+      };
+    })
+    .filter((d) => Number.isFinite(d.avgGlucose))
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
-  if (data.length === 0) {
+  if (formattedData.length === 0) {
     return (
       <div
         className="flex items-center justify-center text-[#9aa7ac] text-sm"
